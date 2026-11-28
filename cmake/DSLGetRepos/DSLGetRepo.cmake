@@ -101,10 +101,14 @@ function(make_symlink link target)
     get_filename_component(link_parent "${link}" DIRECTORY)
     file(MAKE_DIRECTORY "${link_parent}")
 
+    #need real paths for link relativity:
+    get_filename_component(real_parent "${link_parent}" REALPATH)
+    get_filename_component(real_dest   "${target}"      REALPATH)
+
     if(DGR_LINK_RELATIVE)
-        file(RELATIVE_PATH link_target "${link_parent}" "${target}")
+        file(RELATIVE_PATH link_target "${real_parent}" "${real_dest}")
     else()
-        set(link_target "${target}")
+        set(link_target "${real_dest}")
     endif()
 
     file(CREATE_LINK "${link_target}" "${link}" SYMBOLIC RESULT rc)
