@@ -1,3 +1,5 @@
+.dgr_build/
+source-overrides.cmake
 build/**
 html/**
 docs/html/**
@@ -7,6 +9,8 @@ latex/**
 docs/latex/**
 /share
 .developing
+cmake-*
+**/*.lock
 
 # Ignore other user-specific or temporary files
 **/.idea/workspace.xml
@@ -26,3 +30,9 @@ docs/latex/**
 geotree.txt
 build/
 /GeoModules
+/demo
+/deps/.DLG4GeoModules.lock
+/deps/.DLG4Units.lock
+/deps/.DLG4VBDemo.lock
+/deps/.DSLeonard-cmake.lock
+/.idea/inspectionProfiles/Project_Default.xml

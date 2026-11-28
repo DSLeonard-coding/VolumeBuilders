@@ -9,6 +9,7 @@ if(VB_LOADED)
     return()
 endif()
 set_property(GLOBAL PROPERTY VB_LIBRARY_LOADED TRUE)
+include(ExternalProject)
 
 # Ensure minimum CMake version consistent with your main project
 cmake_minimum_required(VERSION 3.15)
@@ -35,6 +36,28 @@ dsl_get_repo( DLG4Units https://github.com/DSLeonard-coding/DLG4Units master DIR
 
 dsl_get_repo( DLG4GeoModules https://github.com/DSLeonard-coding/DLG4GeoModules master DIR "GeoModules")
 
+dsl_get_repo( VBDemo https://github.com/DSLeonard-coding/VBDemo master DIR "demo")
+
+if(NOT VOLUMEBUILDERS_NO_DEMO)
+    ExternalProject_Add(
+            VBDemo
+            SOURCE_DIR "${CMAKE_SOURCE_DIR}/demo"
+            BINARY_DIR "${CMAKE_BINARY_DIR}/demo-build"
+            DOWNLOAD_COMMAND ""
+            CONFIGURE_COMMAND
+            ${CMAKE_COMMAND} -E env --unset=CPM_VolumeBuilders_SOURCE
+            ${CMAKE_COMMAND}
+            -G "${CMAKE_GENERATOR}"
+            -S "${CMAKE_SOURCE_DIR}/demo"
+            -B "${CMAKE_BINARY_DIR}/demo-build"
+            -UCPM_LOCK_FILE
+            -UCPM_INCLUDE_ALL_IN_PACKAGE_LOCK
+            -UDGR_REPOS_DIR
+            -UDGR_LINK_RELATIVE
+            -DCMAKE_CXX_STANDARD=17
+            -DCMAKE_CXX_STANDARD_REQUIRED=ON
+    )
+endif()
 
 
 # Set C++ standard consistent with your main project
@@ -49,10 +72,6 @@ include("${DSL_CMAKE_PATH}/utils/Setup_Paths.cmake")
 include("${DSL_CMAKE_PATH}/cern/Geant4_Target.cmake")
 include("${DSL_CMAKE_PATH}/cern/ROOT_Target.cmake")
 include("${DSL_CMAKE_PATH}/utils/dsl_package_export.cmake")
-
-if(NOT VOLUMEBUILDERS_NO_DEMO)
-    add_subdirectory(demo)
-endif()
 
 # --- Source files for VolumeBuilder ---
 file(GLOB_RECURSE VOLUMEBUILDERS_SRC_CC "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cc")
