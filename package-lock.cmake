@@ -32,7 +32,7 @@ CPMDeclarePackage(DLG4GeoModules
 # VBDemo
 CPMDeclarePackage(VBDemo
   NAME VBDemo
-  GIT_TAG 810b80c96b376fbd4c3c26ef6528087820cfbc4e # master  
+  GIT_TAG master  # nolock
   DOWNLOAD_ONLY YES
   GIT_REPOSITORY https://github.com/DSLeonard-coding/VBDemo
   SOURCE_DIR ${CMAKE_SOURCE_DIR}/deps/VBDemo
