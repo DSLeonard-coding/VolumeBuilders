@@ -1,4 +1,4 @@
-# This GeoModulesConfig.cmake is for VolumeBuilder
+# This CMakeLists.txt is for VolumeBuilder
 # It defines a static library for VolumeBuilder, including its source files,
 # its headers, and its necessary Geant4 dependencies.
 # --- VolumeBuilders/CMakeLists.txt ---
@@ -34,7 +34,6 @@ set(DSL_CMAKE_PATH "${DSLeonard-cmake_SOURCE_DIR}/cmake/DSL/")
 
 dsl_get_repo( DLG4Units https://github.com/DSLeonard-coding/DLG4Units master DIR "deps/DLG4Units")
 
-dsl_get_repo( DLG4GeoModules https://github.com/DSLeonard-coding/DLG4GeoModules master DIR "GeoModules")
 
 dsl_get_repo( VBDemo https://github.com/DSLeonard-coding/VBDemo master DIR "demo")
 if(NOT VOLUMEBUILDERS_NO_DEMO)
