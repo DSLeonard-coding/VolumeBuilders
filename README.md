@@ -4,13 +4,13 @@
 README for VolumeBuilders  code (and readme) Copyright Doug Leonard 2025, All rights reserved.
 
 Distributed under MIT (Expat) license.  
-Now Includes [DLG4::GeoModules](GeoModules/GeoModulesREADME.md)
+Now uses [DLG4::GeoModules](GeoModules/README.md)
 
 Related Links:  
 - [The git code repo](https://github.com/DSLeonard-coding/VolumeBuilders)  
 - [The Doxygen documentation page (with working reference links)](https://DSLeonard-coding.github.io/VolumeBuilders/).  The links in the github README copy mostly don't work. 
-- [Build Instructions](HowToBuild.md)  
-- [Documentation Building Instrucstions](MakeDocsREADME.md)
+- [Building your own with VBDemo](https://www.github.com/DSLeonard-coding/VBDemo#dlg4vbdemo)  
+- [Documentation-Building Instrucstions](MakeDocsREADME.md)
 
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->

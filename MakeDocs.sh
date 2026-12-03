@@ -2,7 +2,7 @@
 
 Files=(
   README.md
-  GeoModules/GeoModulesREADME.md
+  GeoModules/README.md
 )
 
 prepare() {
@@ -41,3 +41,4 @@ done
 prepare
 do_doxygen
 restore
+cp GeoModules/README.md GeoModulesREADME.md

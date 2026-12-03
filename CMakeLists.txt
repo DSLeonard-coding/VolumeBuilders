@@ -43,7 +43,7 @@ if(NOT VOLUMEBUILDERS_NO_DEMO)
             SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/demo"
             BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/demo-build"
             DOWNLOAD_COMMAND ""
-            INSTALL_COMMAND ${CMAKE_COMMAND} -E copy_if_different "<BINARY_DIR>/bin/VBDemo" "${CMAKE_CURRENT_SOURCE_DIR}/demo/bin/VBDemo"
+            INSTALL_COMMAND ${CMAKE_COMMAND} -E copy_if_different "<BINARY_DIR>/bin/VBDemo" "${CMAKE_CURRENT_SOURCE_DIR}/bin/VBDemo"
             BUILD_COMMAND ${CMAKE_COMMAND} --build <BINARY_DIR>
             CONFIGURE_COMMAND
             ${CMAKE_COMMAND} -E env --unset=CPM_VolumeBuilders_SOURCE
@@ -65,31 +65,6 @@ if(NOT VOLUMEBUILDERS_NO_DEMO)
             BUILD_ALWAYS            TRUE
     )
 endif()
-#
-#if(NOT VOLUMEBUILDERS_NO_DEMO)
-#    ExternalProject_Add(
-#            VBDemo
-#            SOURCE_DIR "${CMAKE_SOURCE_DIR}/demo"
-#            BINARY_DIR "${CMAKE_BINARY_DIR}/demo-build"
-#            BUILD_COMMAND ${CMAKE_COMMAND} --build <BINARY_DIR>
-#            DOWNLOAD_COMMAND ""
-#            CONFIGURE_COMMAND
-#            ${CMAKE_COMMAND} -E env --unset=CPM_VolumeBuilders_SOURCE
-#            ${CMAKE_COMMAND}
-#            -G "${CMAKE_GENERATOR}"
-#            -S "${CMAKE_SOURCE_DIR}/demo"
-#            -B "${CMAKE_BINARY_DIR}/demo-build"
-#            -UCPM_LOCK_FILE
-#            -UCPM_INCLUDE_ALL_IN_PACKAGE_LOCK
-#            -UDGR_REPOS_DIR
-#            -UDGR_LINK_RELATIVE
-#            -DCMAKE_CXX_STANDARD=17
-#            -DCMAKE_CXX_STANDARD_REQUIRED=ON
-#            USES_TERMINAL_DOWNLOAD  TRUE
-#            USES_TERMINAL_CONFIGURE TRUE
-#            USES_TERMINAL_BUILD     TRUE
-#    )
-#endif()
 
 
 # Set C++ standard consistent with your main project
